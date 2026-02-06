@@ -23,12 +23,6 @@ pip install -r requirements.txt
 
 ## Usage
 
-Run from source:
-
-```bash
-python wad2vmat.py
-```
-
 1. Select a WAD3 file
 2. Choose output folder
 3. (Optional) Add RGB colors for transparency
