@@ -1,6 +1,6 @@
 # flzTools
 
-A collection of tools for working with GoldSrc/Half-Life WAD3 texture files and converting them to Source 2 materials.
+A set of tools, vibe-coded by a dude nicknamed flufz. They are primarily designed for porting/converting GoldSrc game content to Source 2 format (currently only for CS2)."
 
 ![Python](https://img.shields.io/badge/Python-3.8+-blue)
 ![License](https://img.shields.io/badge/License-MIT-green)
