@@ -1,0 +1,6 @@
+# -*- coding: utf-8 -*-
+FADE_STEPS = 40
+FADE_DURATION = 1
+RESIZE_STEPS = 20
+RESIZE_DURATION = 1
+MIN_STEP_MS = 8

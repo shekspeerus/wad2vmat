@@ -1,67 +1,119 @@
-# wad2vmat
+# flzTools
 
-WAD3 texture pack (Half-Life, Counter-Strike 1.6, Counter-Strike: Condition Zero) to VMAT (Counter-Strike 2) materials converter for Source 2 (CS2).
+A collection of tools for working with GoldSrc/Half-Life WAD3 texture files and converting them to Source 2 materials.
 
-Extracts textures from WAD3 files and generates `.vmat` materials with PNG textures, including optional transparency support.
+![Python](https://img.shields.io/badge/Python-3.8+-blue)
+![License](https://img.shields.io/badge/License-MIT-green)
+![Platform](https://img.shields.io/badge/Platform-Windows-lightgrey)
 
-## Features
+## Tools
 
-- Extract textures from WAD3 files
-- Generate VMAT materials `(csgo_environment.vfx)`
-- Optional transparency: define colors to treat as transparent
+### wad2vmat
 
-## Requirements
+Mass converter for WAD3 textures to Source 2 materials. Extracts textures from WAD files and generates `.vmat` material files using the `csgo_environment.vfx` shader.
 
-- Python 3.8+
-- [Pillow](https://pypi.org/project/Pillow/)
+**Features:**
+- Extracts all textures from WAD3 files to PNG format
+- Generates corresponding `.vmat` material files for Source 2
+- Transparency support with customizable transparent colors
+- Generates separate translucency masks for transparent textures
+
+### wad_seeker
+
+Utility for searching and cataloging WAD textures across directories.
+
+**Features:**
+- Recursively searches directories for WAD files
+- Lists all texture names with their source WAD paths
+- Sortable results table
+- Export-friendly format
 
 ## Installation
 
+### Requirements
+
+- Python 3.8+
+- Pillow (PIL)
+
+### Setup
+
+1. Clone the repository:
+```bash
+git clone https://github.com/shekspeerus/flzTools.git
+cd flzTools
+```
+
+2. Install dependencies:
 ```bash
 pip install -r requirements.txt
 ```
 
 ## Usage
 
-1. Select a WAD3 file
-2. Choose output folder
-3. (Optional) Add RGB colors for transparency
-4. Click **Run**
+### Running from Source
 
-Output structure:
-
-```
-output_folder/
-├── materials/
-│   └── texture_name.vmat
-└── wad_textures/
-    ├── texture_name.png
-    └── texture_name_trans.png  (if transparency used)
+**Launcher (recommended):**
+```bash
+python run_launcher.py
 ```
 
-## Building EXE (Windows)
+**Individual tools:**
+```bash
+python run_wad2vmat.py
+python run_wad_seeker.py
+```
+
+### Building Standalone Executable
+
+Build a single `.exe` file using PyInstaller:
 
 ```bash
-pip install pyinstaller
 python build.py
 ```
 
-Executable will be in `dist/wad2vmat.exe`.
+The executable will be created at `dist/flzTools.exe`.
+
+## wad2vmat Usage
+
+1. Select a WAD file (`.wad`)
+2. Choose an output directory
+3. (Optional) Configure transparency:
+   - Enable "Use Transparency"
+   - Add colors to treat as transparent using the color picker
+4. Click "Run"
+
+**Output structure:**
+```
+output_dir/
+├── materials/
+│   ├── texture1.vmat
+│   ├── texture2.vmat
+│   └── ...
+└── wad_textures/
+    ├── texture1.png
+    ├── texture2.png
+    ├── texture2_trans.png  (transparency mask)
+    └── ...
+```
+
+## wad_seeker Usage
+
+1. Select a directory to search
+2. Click "Run"
+3. View results in the table (texture name → WAD file path)
+4. Use "Clear" to reset results
 
 ## Project Structure
 
 ```
 wad2vmat/
-├── wad2vmat.py      # Main app
-├── build.py         # PyInstaller build script
-├── theme.py         # GUI theme
-├── strings.py       # UI strings
-├── templates/       # VMAT templates
-│   ├── default.vmat
-│   └── default_trans.vmat
+├── launcher/           # Main launcher application
+├── tools/
+│   ├── wad2vmat/       # WAD to VMAT converter
+│   └── wad_seeker/     # WAD texture search tool
+├── shared/             # Shared UI theme and animations
+├── strings/            # Localization strings
+├── templates/          # VMAT template files
+├── build.py            # PyInstaller build script
 └── requirements.txt
 ```
-
-## License
-
-MIT
